@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Question for Elizabeth ❤️</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #fff0f5;
+        }
+
+        h1 {
+            color: #d63384;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #no {
+            position: absolute;
+        }
+
+        #message {
+            display: none;
+            font-size: 24px;
+            color: #d63384;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Elizabeth ❤️</h1>
+    <h2>Will you go on a date with me? 😊</h2>
+
+    <button onclick="acceptDate()">Yes ❤️</button>
+    <button id="no">No 😢</button>
+
+    <div id="message"></div>
+
+    <script>
+        function acceptDate() {
+            let location = prompt("Yay! ❤️ Where would you like us to go for our date?");
+            
+            if(location && location.trim() !== "") {
+                document.body.innerHTML = `
+                    <h1>❤️ Thank You, Elizabeth! ❤️</h1>
+                    <h2>Thanks for accepting my love.</h2>
+                    <p>I can't wait to take you to <b>${location}</b> and make beautiful memories together. 😊</p>
+                `;
+            }
+        }
+
+        const noBtn = document.getElementById("no");
+
+        noBtn.addEventListener("mouseover", () => {
+            noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+            noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+        });
+    </script>
+
+</body>
+</html>
